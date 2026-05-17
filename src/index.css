@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "'Clash Display'", sans-serif;
+  --font-body: "'Cabinet Grotesk'", sans-serif;
+  --font-mono: "'JetBrains Mono'", monospace;
+
+  --color-cream-50: #FEFCF8;
+  --color-cream-100: #FDF8F0;
+  --color-cream-200: #FAF0DC;
+
+  --color-ink-900: #0A0A0F;
+  --color-ink-800: #111118;
+  --color-ink-700: #1A1A24;
+  --color-ink-600: #252530;
+
+  --color-accent-primary: #E8FF47;
+  --color-accent-secondary: #FF6B35;
+  --color-accent-blue: #4ECDC4;
+
+  --color-border: #E2DDD4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cabinet Grotesk", sans-serif;
+  background-color: #FEFCF8;
+  color: #0A0A0F;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #FDF8F0; }
+::-webkit-scrollbar-thumb { background: #E2DDD4; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #b5afa6; }
+
+::selection { background: #E8FF47; color: #0A0A0F; }
+
+.glass {
+  background: rgba(254, 252, 248, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 221, 212, 0.6);
+}
+
+.msg-sent {
+  background: #0A0A0F;
+  color: #FEFCF8;
+  border-radius: 18px 18px 4px 18px;
+  padding: 10px 16px;
+}
+
+.msg-received {
+  background: #f5f0e8;
+  color: #0A0A0F;
+  border-radius: 18px 18px 18px 4px;
+  padding: 10px 16px;
+}
+
+.btn-primary {
+  background: #0A0A0F;
+  color: #FEFCF8;
+  font-family: "Clash Display", sans-serif;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.btn-primary:hover { background: #1A1A24; }
+.btn-primary:active { transform: scale(0.95); }
+
+.btn-accent {
+  background: #E8FF47;
+  color: #0A0A0F;
+  font-family: "Clash Display", sans-serif;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.btn-accent:hover { filter: brightness(1.05); }
+.btn-accent:active { transform: scale(0.95); }
+
+.input-base {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #E2DDD4;
+  background: #FDF8F0;
+  font-family: "Cabinet Grotesk", sans-serif;
+  color: #0A0A0F;
+  font-size: 14px;
+  transition: all 0.2s;
+  outline: none;
+}
+.input-base:focus {
+  border-color: #0A0A0F;
+  box-shadow: 0 0 0 2px rgba(10,10,15,0.1);
+}
+
+.card {
+  background: white;
+  border: 1px solid #E2DDD4;
+  border-radius: 16px;
+  padding: 24px;
+  transition: box-shadow 0.3s;
+}
+.card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #E8FF47, #FF6B35, #4ECDC4);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gradient-border:hover::before { opacity: 1; }
+
+.notif-badge {
+  animation: notifPulse 2s infinite;
+}
+
+@keyframes notifPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 255, 71, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(232, 255, 71, 0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes messageEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+.message-enter { animation: messageEnter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* ===== Responsive safety net ===== */
+html, body { height: 100%; }
+body { overflow-x: hidden; }
+
+/* Make long words/URLs not create horizontal scroll */
+* { overflow-wrap: anywhere; }
+
